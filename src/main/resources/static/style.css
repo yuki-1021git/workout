@@ -1,0 +1,462 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS変数 : FORGEデザインのカラートークン */
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #151515;
+  --color-surface2: #222222;
+  --color-border: #2a2a2a;
+  --color-accent: #e85d26;
+  --color-accent-light: #ff8c5a;
+  --color-text: #fff;
+  --color-text-muted: #555;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* 全体レイアウト */
+body {
+  /* background-color: var(--color-bg); */
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* スマホ画面を中央に表示 */
+.screen {
+  width: 100%;
+  max-width: 390px;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.header-date {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.header-sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* セクションラベル */
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* 2列グリッド */
+.parts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 部位ボタン */
+.part-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px 10px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+/* 肩ボタンだけ横幅いっぱい */
+.part-btn.full {
+  grid-column: span 2;
+}
+
+/* 選択状態 */
+.part-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* ホバー状態 */  
+.part-btn:hover:not(.active) {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* タップした瞬間に発火 */
+.part-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* 選択状態表示エリア */
+.selected-info {
+  display: flex;
+  justify-content: center;
+}
+
+/* 選択中の部位バッジ */
+.selected-badge {
+  display: inline-block;
+  background: #1e1008;
+  border: 1px solid var(--color-accent);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+/* スタートボタン */
+.cta-btn {
+  width: 100%;
+  background: var(--color-accent);
+  border: none;
+  border-radius: 14px;
+  padding: 18px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+/* ボタン非活性状態 */
+.cta-btn:disabled {
+  background: var(--color-surface2);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* ボタン活性時 */
+.cta-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+
+/* トレーニング用ヘッダー */
+.training-page .header {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-training {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.training-badge {
+  display: inline-block;
+  background: #1e1008;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+/* 種目選択ドロップダウン */
+.exercise-select {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  appearance: none;
+}
+
+/* 重量ステッパー */
+.weight-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* ±ボタン */
+.weight-btn {
+  background: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weight-btn:active {
+  transform: scale(0.95);
+  color: var(--color-accent);
+}
+
+/* 重量数字表示 */
+.weight-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.weight-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.weight-unit {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+/* セットリスト */
+.sets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* セット1行 */
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+/* セット番号 */
+.set-num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-text-muted);
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.set-row.done .set-num {
+  color: var(--color-accent);
+}
+
+/* セット入力フィールド */
+.set-field {
+  flex: 1;
+  background: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* 完了チェックボタン */
+.set-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.set-row.done .set-check {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* セット追加ボタン */
+.add-set-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+
+.add-set-btn:active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* historyページ専用ヘッダー 
+.header-page .header {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}*/
+
+/* パフォーマンス判定バッジ */
+.performance-badge {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* history専用ページヘッダー */
+.history-page .header {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* パフォーマンス判定バッジ */
+.performance-badge {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.performance-badge.great {
+  background: #0b2a1a;
+  border: 1px solid #2ecc71;
+  color: #2ecc71;
+}
+
+.performance-badge.good {
+  background: #1e1008;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.performance-badge.low {
+  background: #1a1a2e;
+  border: 1px solid #888;
+  color: #888;
+}
+
+/* グラフエリア */
+.chart-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 前回比較table */
+.compare-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.compare-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compare-row:last-child {
+  border-bottom: none;
+}
+
+.compare-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.compare-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-text);
+}
+
+/* 履歴ボタン */
+.history-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.history-btn:active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

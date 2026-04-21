@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE | Workout Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="style.css">
+   </head>
+  
+    <body>
+      <div class="screen">
+        <header class="header">
+          <div class="header-label">TODAY'S SESSION</div>
+          <div class="header-date" id="today-date">APR 14</div>
+          <div class="header-sub">部位を選んでスタート</div>
+        </header>
+
+
+      <section class="section">
+        <div class="section-label">TRAINING AREA</div>
+        <div class="parts-grid">
+          <button class="part-btn" data-part="胸">胸</button>
+          <button class="part-btn" data-part="足">足</button>
+          <button class="part-btn" data-part="背中">背中</button>
+          <button class="part-btn" data-part="腕">腕</button>
+          <button class="part-btn full" data-part="肩">肩</button>
+        </div>
+      </section>
+
+      <!-- 選択状態の表示 -->
+      <div class="selected-info">
+        <span class="selected-badge" id="selected-count">
+          部位を選択してください
+        </span>
+      </div>
+
+      <!-- スタートボタン -->
+       <button class="cta-btn" id="start-btn" disabled>
+        START TRAINING
+       </button>
+
+       <button class="history-btn" id="history-btn">
+        記録を見る
+       </button>
+      </div>
+
+      <script src="app.js"></script>
+
+    </body>
+      </html>

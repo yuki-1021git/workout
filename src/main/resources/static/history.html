@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE | Workout Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   </head>
+  
+    <body class="history-page">
+      <div class="screen">
+
+        <header class="header">
+          <button type="button" class="back-btn" id="back-btn">←</button>
+          <div class="header-training">
+            <div class="header-date">HISTORY</div>
+            <div class="training-badge">記録</div>
+          </div>
+        </header>
+
+        <!-- 種目選択 -->
+        <section class="section">
+          <div class="section-label">Exercise</div>
+          <select class="exercise-select" id="exercise-select">
+            <option value="">種目を選択</option>
+            <option value="ベンチプレス">ベンチプレス</option>
+            <option value="ダンベルプレス">ダンベルプレス</option>
+            <option value="スクワット">スクワット</option>
+            <option value="デッドリフト">デッドリフト</option>
+            <option value="ラットプルダウン">ラットプルダウン</option>
+            <option value="ショルダ―プレス">ショルダ―プレス</option>
+          </select>
+        </section>
+
+        <!-- パフォーマンス判定メッセージ -->
+         <div class="performance-badge" id="performance-badge" style="display: none;">
+         </div>
+
+         <!-- グラフエリア -->
+          <section class="section">
+            <div class="section-label">Weight Progress</div>
+            <div class="chart-wrap">
+              <canvas id="weight-chart"></canvas>
+            </div>
+          </section>
+
+          <!-- 前回との比較 -->
+           <section class="section">
+            <div class="section-label">Last Session</div>
+            <div class="compare-wrap" id="compare-wrap">
+              <div class="compare-row">
+                <span class="compare-label">前回最大重量</span>
+                <span class="compare-value" id="last-weight">-</span>
+              </div>
+
+              <div class="compare-row">
+                <span class="compare-label">今回最大重量</span>
+                <span class="compare-value" id="current-weight">-</span>
+              </div>
+
+              <div class="compare-row">
+                <span class="compare-label">前回比</span>
+                <span class="compare-value" id="compare-ratio">-</span>
+              </div>
+            </div>
+           </section>
+
+           <button type="button" class="cta-btn" id="home-btn">
+            TOP　へ戻る
+           </button>
+      </div>
+      
+      <script src="history.js"></script>
+
+    </body>
+      </html>

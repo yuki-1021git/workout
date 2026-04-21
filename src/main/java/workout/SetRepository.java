@@ -1,0 +1,11 @@
+package workout;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface SetRepository extends JpaRepository<WorkoutSet, Long> {
+
+  //session_idで絞り込んで取得
+  List<WorkoutSet> findBySessionId(Long sessionId);
+}
+

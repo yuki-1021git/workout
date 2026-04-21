@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE | Workout Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="style.css">
+   </head>
+
+   <body class="training-page">
+    <div class="screen">
+
+      <!-- ヘッダー -->
+       <header class="header">
+        <button type="button" class="back-btn" id="back-btn">←</button>
+        <div class="header-training">
+          <div class="header-date" id="training-title">Chest</div>
+          <span class="training-badge" id="training-badge">胸トレ</span>
+        </div>
+       </header>
+
+       <!-- 種目選択 -->
+       <section class="section">
+        <div class="section-label">Exercise</div>
+        <select class="exercise-select" id="exercise-select">
+          <option value="">種目選択</option>
+        </select>
+       </section>
+
+       <!-- 重量入力 -->
+        <section class="section">
+          <div class="section-label">Weight</div>
+          <div class="weight-stepper">
+            <button type="button" class="weight-btn" id="weight-minus">-</button>
+            <div class="weight-display">
+              <span class="weight-num" id="weight-num">60</span>
+              <span class="weight-unit">KG</span>
+            </div>
+            <button type="button" class="weight-btn" id="weight-plus">+</button>
+          </div>
+        </section>
+
+        <!-- セット記録 -->
+         <section class="section">
+          <div class="section-label">Sets</div>
+
+          <!-- セット行がJSで追加される場所 -->
+           <div class="sets-list" id="sets-list"></div>
+
+           <!-- セット追加ボタン -->
+            <button type="button" class="add-set-btn" id="add-set-btn">
+              + Add Set
+            </button>
+         </section>
+
+         <button type="button" class="cta-btn" id="save-btn">
+          save session
+         </button>
+    </div>
+    <script src="training.js"></script>
+   </body>
+   </html>
