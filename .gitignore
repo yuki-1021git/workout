@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 環境設定（DBパスワード等）###
+src/main/resources/application.properties
